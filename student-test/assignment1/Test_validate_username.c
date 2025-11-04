@@ -12,11 +12,21 @@
 *   3) Use unity assertion TEST_ASSERT_EQUAL_STRING_MESSAGE to verify the two strings are equal.  See
 *       the [unity assertion reference](https://github.com/ThrowTheSwitch/Unity/blob/master/docs/UnityAssertionsReference.md)
 */
-void test_validate_my_username()
-{
+//void test_validate_my_username()
+//{
     /**
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+//    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+//}
+
+void test_validate_my_username()
+{
+    const char *expected_username = my_username();  // from autotest-validate.c
+    char *actual_username = malloc_username_from_conf_file();  // from username-from-conf-file.h
+
+    TEST_ASSERT_EQUAL_STRING_MESSAGE(expected_username, actual_username, "Usernames do not match!");
+
+    free(actual_username);  // clean up dynamically allocated memory
 }
